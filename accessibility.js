@@ -12,23 +12,34 @@ function applyPreferences() {
 }
 
 toggles.forEach(toggle => toggle.addEventListener('change', () => {
+  toggles.forEach(other => {
+    if (other.dataset.pref === toggle.dataset.pref) other.checked = toggle.checked;
+  });
   const preferences = Object.fromEntries(toggles.map(input => [input.dataset.pref, input.checked]));
   root.toggleAttribute('data-' + toggle.dataset.pref, toggle.checked);
   try { localStorage.setItem(preferenceKey, JSON.stringify(preferences)); } catch {}
 }));
 applyPreferences();
 
-const reader = document.querySelector('[data-read]');
-const readStatus = document.querySelector('[data-read-status]');
+const readers = [...document.querySelectorAll('[data-read]')];
+const readStatuses = [...document.querySelectorAll('[data-read-status]')];
 const speech = window.speechSynthesis;
 
-function stopReading(message = '') {
-  reader.setAttribute('aria-pressed', 'false');
-  reader.querySelector('span').textContent = 'Read aloud';
-  readStatus.textContent = message;
+function setReadingState(pressed, label, message = '') {
+  readers.forEach(button => {
+    button.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    button.querySelector('span').textContent = label;
+  });
+  readStatuses.forEach(status => {
+    status.textContent = message;
+  });
 }
 
-reader.addEventListener('click', () => {
+function stopReading(message = '') {
+  setReadingState(false, 'Read aloud', message);
+}
+
+readers.forEach(reader => reader.addEventListener('click', () => {
   if (!speech || !window.SpeechSynthesisUtterance) {
     stopReading('Read aloud is unavailable in this browser.');
     return;
@@ -38,7 +49,9 @@ reader.addEventListener('click', () => {
     stopReading();
     return;
   }
-  const region = document.querySelector('[data-screen]:not([hidden])') || document.querySelector('main');
+  const region = window.matchMedia('(max-width: 767px)').matches
+    ? (document.querySelector('[data-screen].is-active') || document.querySelector('main'))
+    : document.querySelector('main');
   const content = [...region.querySelectorAll('h1,h2,h3,p:not(.voice-note):not([role]),.specialty:not([hidden])')]
     .filter(element => element.getClientRects().length)
     .map(element => element.innerText.trim().replace(/\n+/g, '. '))
@@ -50,13 +63,12 @@ reader.addEventListener('click', () => {
   utterance.onerror = event => stopReading(
     ['canceled', 'interrupted'].includes(event.error) ? '' : 'Unable to read this page aloud.'
   );
-  reader.setAttribute('aria-pressed', 'true');
-  reader.querySelector('span').textContent = 'Stop reading';
+  setReadingState(true, 'Stop reading', '');
   speech.speak(utterance);
-});
+}));
 
 window.addEventListener('hashchange', () => {
-  if (reader.getAttribute('aria-pressed') === 'true') {
+  if (readers.some(reader => reader.getAttribute('aria-pressed') === 'true')) {
     speech.cancel();
     stopReading();
   }
