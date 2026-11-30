@@ -6,6 +6,17 @@
 <title>MediLink | Virtual Clinic</title>
 <meta name="description" content="Explore medical specialties, find a clinician, and schedule a video visit in MediLink.">
 <link rel="stylesheet" href="style.css">
+<script>
+(function () {
+  var pref = '';
+  try { pref = sessionStorage.getItem('medilink-view') || ''; } catch (e) {}
+  var hash = location.hash.slice(1).split('/')[0];
+  var mobileHash = ['app', 'welcome', 'signup', 'signin', 'payment', 'confirmation'].indexOf(hash) !== -1;
+  if (window.matchMedia('(max-width: 767px)').matches || pref === 'mobile' || location.search.indexOf('view=mobile') !== -1 || mobileHash) {
+    document.documentElement.dataset.view = 'mobile';
+  }
+})();
+</script>
 <script defer src="main.js"></script><script defer src="accessibility.js"></script>
 <link rel="icon" href="medilink-mark.svg" type="image/svg+xml">
 </head>
@@ -19,9 +30,11 @@
     <a href="#visits">My visits</a>
     <a href="#how">How it works</a>
     <a href="#profile">Settings</a>
+    <button type="button" class="nav-link-button" data-view-toggle="mobile">Patient app ↗</button>
   </nav>
   <button type="button" class="site-book" data-book>Book a visit <span>↗</span></button>
   <div class="app-header-actions">
+    <button type="button" class="secondary view-desktop-btn" data-view-toggle="desktop">← Desktop</button>
     <button type="button" class="secondary" data-read aria-pressed="false">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h2v8H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-2v8h2a2 2 0 0 0 2-2z"/></svg><span>Read aloud</span>
     </button>
@@ -132,6 +145,10 @@
             </div></details>
           </div>
         </div>
+        <div class="settings-panel desktop-switch-panel">
+          <h2>MediLink</h2>
+          <button type="button" class="secondary" data-view-toggle="desktop">Visit desktop website ↗</button>
+        </div>
       </section>
     </div>
   </div>
@@ -181,10 +198,10 @@
 
   <section class="banner desktop-only">
     <div>
-      <h2>Manage visits across devices.</h2>
-      <p>Your appointments and display preferences stay saved right in this browser.</p>
+      <h2>Manage visits on your phone.</h2>
+      <p>Switch to the mobile patient app view or manage appointments right here in this browser.</p>
     </div>
-    <a class="secondary" href="#visits">View my appointments ↗</a>
+    <button type="button" class="secondary" data-view-toggle="mobile">Open patient app ↗</button>
   </section>
 </main>
 

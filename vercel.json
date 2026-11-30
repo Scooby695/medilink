@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/app.html", "destination": "/?view=mobile", "permanent": false },
+    { "source": "/app", "destination": "/?view=mobile", "permanent": false },
+    { "source": "/doctors.html", "destination": "/#doctors", "permanent": false },
+    { "source": "/doctors", "destination": "/#doctors", "permanent": false }
+  ]
+}

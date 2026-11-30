@@ -49,7 +49,7 @@ readers.forEach(reader => reader.addEventListener('click', () => {
     stopReading();
     return;
   }
-  const region = window.matchMedia('(max-width: 767px)').matches
+  const region = document.documentElement.dataset.view === 'mobile'
     ? (document.querySelector('[data-screen].is-active') || document.querySelector('main'))
     : document.querySelector('main');
   const content = [...region.querySelectorAll('h1,h2,h3,p:not(.voice-note):not([role]),.specialty:not([hidden])')]

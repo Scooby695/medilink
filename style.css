@@ -113,16 +113,27 @@ p { color: var(--muted); }
 
 .site-nav {
   display: flex;
+  align-items: center;
   gap: clamp(14px, 2.5vw, 34px);
   font-weight: 700;
   font-size: 14px;
 }
-.site-nav a:hover { color: var(--blue); }
+.site-nav a:hover,
+.site-nav .nav-link-button:hover { color: var(--blue); background: transparent; }
+.site-nav .nav-link-button {
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 6px;
+}
 
 .app-header-actions,
 .mobile-only-screen,
 .mobile-heading,
 .mobile-accessibility,
+.desktop-switch-panel,
 .app-nav,
 .subscreen {
   display: none;
@@ -595,241 +606,255 @@ select {
   .portal-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
 
-/* Mobile Patient App Layout (<= 767px) */
+/* Mobile Patient App Layout ([data-view="mobile"] via narrow viewport or desktop toggle) */
+[data-view="mobile"] body.site-body { background: #e7effd; }
+
+[data-view="mobile"] .app {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: auto;
+  background: #fff;
+  box-shadow: 0 0 55px #16315c17;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-view="mobile"] .header {
+  padding: 14px 19px;
+  min-height: 67px;
+  margin: 0;
+  max-width: none;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+[data-view="mobile"] .brand { gap: 5px; font-size: 23px; }
+[data-view="mobile"] .brand-mark { width: 32px; height: 32px; margin-right: 4px; }
+[data-view="mobile"] .brand small,
+[data-view="mobile"] .site-nav,
+[data-view="mobile"] .site-book,
+[data-view="mobile"] .desktop-only,
+[data-view="mobile"] .desktop-only-control,
+[data-view="mobile"] .desktop-heading,
+[data-view="mobile"] .gallery-controls {
+  display: none !important;
+}
+
+[data-view="mobile"] .app-header-actions { display: flex; align-items: center; gap: 6px; }
+[data-view="mobile"] .view-desktop-btn {
+  min-height: 38px;
+  padding: 6px 10px;
+  font-size: 12px;
+  gap: 4px;
+  color: var(--blue);
+}
+[data-view="mobile"] .app-header-actions [data-read] {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  position: relative;
+  color: var(--blue);
+}
+[data-view="mobile"] .app-header-actions [data-read][aria-pressed="true"] { background: var(--pale); }
+[data-view="mobile"] .app-header-actions [data-read] span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-view="mobile"] .app-alert {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--pale);
+  color: var(--blue);
+}
+[data-view="mobile"] .app-alert:hover,
+[data-view="mobile"] .app button:not(.specialty):not(.text-button):not(.secondary):not([data-tab]):hover {
+  background: #1144ae;
+  color: #fff;
+}
+
+[data-view="mobile"] .app > .access-tools {
+  margin: 0;
+  padding: 0 19px;
+  max-width: none;
+}
+[data-view="mobile"] .app > .access-tools [data-read-status]:not(:empty) {
+  padding-block: 6px;
+  font-size: .85em;
+}
+
+[data-view="mobile"] .app-main {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px 19px 30px;
+}
+[data-view="mobile"] .app h1 { font-size: clamp(29px, 7vw, 38px); line-height: 1.12; margin: 0 0 8px; }
+[data-view="mobile"] .app-main > section > p,
+[data-view="mobile"] .portal-layout section > p { font-size: .94em; }
+
+[data-view="mobile"] .app #care .section-title { margin: 0; }
+[data-view="mobile"] .mobile-heading { display: block; }
+[data-view="mobile"] .mobile-accessibility { display: block; }
+[data-view="mobile"] .desktop-switch-panel { display: block; }
+[data-view="mobile"] .desktop-switch-panel button { margin-top: 10px; }
+[data-view="mobile"] .mobile-accessibility .access-tools { margin: 9px 0 0; padding: 0; }
+[data-view="mobile"] .mobile-accessibility .display-settings[open] { flex-basis: 100%; }
+
+[data-view="mobile"] .portal-layout,
+[data-view="mobile"] .portal-aside { display: contents; }
+
+[data-view="mobile"] .app .section,
+[data-view="mobile"] .app .directory {
+  padding-block: 0;
+  border-top: 0;
+}
+
+[data-view="mobile"] [data-screen] { display: none; }
+[data-view="mobile"] [data-screen].is-active { display: block; }
+
+[data-view="mobile"] .app-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 24px 0 8px;
+}
+[data-view="mobile"] .app-heading h2,
+[data-view="mobile"] .settings-panel h2,
+[data-view="mobile"] .app-empty h2 { font-size: 21px; }
+[data-view="mobile"] .app .text-button { color: var(--blue); min-height: 44px; padding-inline: 6px; }
+[data-view="mobile"] .app .text-button:hover,
+[data-view="mobile"] .app-nav button:hover,
+[data-view="mobile"] .app-nav [aria-current] {
+  color: var(--blue);
+  background: var(--pale);
+}
+
+[data-view="mobile"] .app-search {
+  margin-top: 18px;
+  width: 100%;
+  justify-content: start;
+  color: var(--ink);
+  background: #f2f6fd;
+  border: 1px solid var(--line);
+  text-align: left;
+  min-height: 48px;
+}
+[data-view="mobile"] .app-search:hover { background: var(--pale); }
+[data-view="mobile"] .app-search span:last-child { margin-left: auto; color: var(--blue); }
+
+[data-view="mobile"] .app [data-screen="home"] .specialties {
+  grid-auto-columns: 105px;
+  gap: 12px;
+  margin-top: 2px;
+  scrollbar-width: thin;
+}
+[data-view="mobile"] .app [data-screen="home"] .specialty img { border-radius: 14px; margin-bottom: 3px; }
+[data-view="mobile"] .app [data-screen="home"] .specialty-name { font-size: .83em; padding: 0; }
+[data-view="mobile"] .app [data-screen="home"] .specialty-doctor,
+[data-view="mobile"] .app [data-screen="home"] .specialty-arrow { display: none; }
+
+[data-view="mobile"] .app [data-screen="care"] .specialties {
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 14px;
+  overflow: visible;
+}
+[data-view="mobile"] .app .specialty-search { margin-top: 16px; }
+[data-view="mobile"] .app .specialty-search label { width: 100%; }
+
+[data-view="mobile"] .app .doctor-grid { grid-template-columns: 1fr; gap: 10px; }
+[data-view="mobile"] .app .doctor-profile {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #f8faff;
+}
+[data-view="mobile"] .app .doctor-profile img { height: auto; aspect-ratio: 1; border-radius: 12px; object-fit: contain; }
+[data-view="mobile"] .app .doctor-profile > div { padding: 0; gap: 4px; }
+[data-view="mobile"] .app .doctor-profile h2,
+[data-view="mobile"] .app .doctor-profile h3 { font-size: 18px; }
+[data-view="mobile"] .app .doctor-profile p { font-size: .84em; }
+[data-view="mobile"] .app .doctor-profile button {
+  background: transparent;
+  color: var(--blue);
+  min-height: 44px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+}
+[data-view="mobile"] .app .doctor-profile button:hover { background: var(--pale); color: var(--ink); }
+[data-view="mobile"][data-quiet] .app .doctor-profile { grid-template-columns: 1fr; }
+
+[data-view="mobile"] .app .visit,
+[data-view="mobile"] .app .settings-panel,
+[data-view="mobile"] .app .activity-list article,
+[data-view="mobile"] .app .app-empty {
+  padding: 15px;
+  border-radius: 14px;
+  background: #f8faff;
+  margin-top: 12px;
+}
+[data-view="mobile"] .visit-range { gap: 7px; }
+[data-view="mobile"] .visit-date { background: #f2f6fd; border: 0; padding: 6px 1px; }
+[data-view="mobile"] .activity-list article h2 { font-size: 18px; }
+
+[data-view="mobile"] .app [data-screen="welcome"] { text-align: center; }
+[data-view="mobile"] .welcome-visual {
+  margin-bottom: 23px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--pale);
+}
+[data-view="mobile"] .welcome-visual img { width: 100%; display: block; }
+[data-view="mobile"] .app [data-screen="welcome"] button { width: 100%; margin-top: 22px; }
+
+[data-view="mobile"] .app-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  border-top: 1px solid var(--line);
+  padding: 5px 6px max(5px, env(safe-area-inset-bottom));
+  gap: 2px;
+}
+[data-view="mobile"] .app-nav button {
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  background: transparent;
+  color: var(--muted);
+  min-height: 54px;
+  min-width: 0;
+  padding: 4px 1px;
+  font-size: .7em;
+}
+[data-view="mobile"][data-large] .app-nav button { font-size: .7em; }
+
+[data-view="mobile"] dialog {
+  max-height: 90dvh;
+  margin: auto auto 0;
+  border-radius: 23px 23px 0 0;
+  width: min(100%, 480px);
+  max-width: 480px;
+}
+[data-view="mobile"] dialog .close { min-width: 44px; min-height: 44px; }
+[data-view="mobile"] dialog form button,
+[data-view="mobile"] .profile-book { width: 100%; margin-top: 12px; }
+
 @media (max-width: 767px) {
-  body.site-body { background: #e7effd; }
-
-  .app {
-    max-width: 480px;
-    min-height: 100dvh;
-    margin: auto;
-    background: #fff;
-    box-shadow: 0 0 55px #16315c17;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .header {
-    padding: 14px 19px;
-    min-height: 67px;
-    margin: 0;
-    max-width: none;
-    background: white;
-    border-bottom: 1px solid var(--line);
-  }
-  .brand { gap: 5px; font-size: 23px; }
-  .brand-mark { width: 32px; height: 32px; margin-right: 4px; }
-  .brand small,
-  .site-nav,
-  .site-book,
-  .desktop-only,
-  .desktop-only-control,
-  .desktop-heading,
-  .gallery-controls {
+  .view-desktop-btn,
+  .desktop-switch-panel {
     display: none !important;
   }
-
-  .app-header-actions { display: flex; align-items: center; gap: 6px; }
-  .app-header-actions [data-read] {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    position: relative;
-    color: var(--blue);
-  }
-  .app-header-actions [data-read][aria-pressed="true"] { background: var(--pale); }
-  .app-header-actions [data-read] span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .app-alert {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    background: var(--pale);
-    color: var(--blue);
-  }
-  .app-alert:hover,
-  .app button:not(.specialty):not(.text-button):not(.secondary):not([data-tab]):hover {
-    background: #1144ae;
-    color: #fff;
-  }
-
-  .app > .access-tools {
-    margin: 0;
-    padding: 0 19px;
-    max-width: none;
-  }
-  .app > .access-tools [data-read-status]:not(:empty) {
-    padding-block: 6px;
-    font-size: .85em;
-  }
-
-  .app-main {
-    flex: 1;
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 24px 19px 30px;
-  }
-  .app h1 { font-size: clamp(29px, 7vw, 38px); line-height: 1.12; margin: 0 0 8px; }
-  .app-main > section > p,
-  .portal-layout section > p { font-size: .94em; }
-
-  .app #care .section-title { margin: 0; }
-  .mobile-heading { display: block; }
-  .mobile-accessibility { display: block; }
-  .mobile-accessibility .access-tools { margin: 9px 0 0; padding: 0; }
-  .mobile-accessibility .display-settings[open] { flex-basis: 100%; }
-
-  .portal-layout,
-  .portal-aside { display: contents; }
-
-  .app .section,
-  .app .directory {
-    padding-block: 0;
-    border-top: 0;
-  }
-
-  /* Tab-screen visibility on mobile */
-  [data-screen] { display: none; }
-  [data-screen].is-active { display: block; }
-
-  .app-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 24px 0 8px;
-  }
-  .app-heading h2,
-  .settings-panel h2,
-  .app-empty h2 { font-size: 21px; }
-  .app .text-button { color: var(--blue); min-height: 44px; padding-inline: 6px; }
-  .app .text-button:hover,
-  .app-nav button:hover,
-  .app-nav [aria-current] {
-    color: var(--blue);
-    background: var(--pale);
-  }
-
-  .app-search {
-    margin-top: 18px;
-    width: 100%;
-    justify-content: start;
-    color: var(--ink);
-    background: #f2f6fd;
-    border: 1px solid var(--line);
-    text-align: left;
-    min-height: 48px;
-  }
-  .app-search:hover { background: var(--pale); }
-  .app-search span:last-child { margin-left: auto; color: var(--blue); }
-
-  .app [data-screen="home"] .specialties {
-    grid-auto-columns: 105px;
-    gap: 12px;
-    margin-top: 2px;
-    scrollbar-width: thin;
-  }
-  .app [data-screen="home"] .specialty img { border-radius: 14px; margin-bottom: 3px; }
-  .app [data-screen="home"] .specialty-name { font-size: .83em; padding: 0; }
-  .app [data-screen="home"] .specialty-doctor,
-  .app [data-screen="home"] .specialty-arrow { display: none; }
-
-  .app [data-screen="care"] .specialties {
-    grid-auto-flow: row;
-    grid-auto-columns: auto;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 14px;
-    overflow: visible;
-  }
-  .app .specialty-search { margin-top: 16px; }
-  .app .specialty-search label { width: 100%; }
-
-  .app .doctor-grid { grid-template-columns: 1fr; gap: 10px; }
-  .app .doctor-profile {
-    display: grid;
-    grid-template-columns: 72px minmax(0, 1fr);
-    align-items: start;
-    gap: 12px;
-    padding: 12px;
-    border-radius: 14px;
-    background: #f8faff;
-  }
-  .app .doctor-profile img { height: auto; aspect-ratio: 1; border-radius: 12px; object-fit: contain; }
-  .app .doctor-profile > div { padding: 0; gap: 4px; }
-  .app .doctor-profile h2,
-  .app .doctor-profile h3 { font-size: 18px; }
-  .app .doctor-profile p { font-size: .84em; }
-  .app .doctor-profile button {
-    background: transparent;
-    color: var(--blue);
-    min-height: 44px;
-    padding: 4px 9px;
-    border: 1px solid var(--line);
-  }
-  .app .doctor-profile button:hover { background: var(--pale); color: var(--ink); }
-  [data-quiet] .app .doctor-profile { grid-template-columns: 1fr; }
-
-  .app .visit,
-  .app .settings-panel,
-  .app .activity-list article,
-  .app .app-empty {
-    padding: 15px;
-    border-radius: 14px;
-    background: #f8faff;
-    margin-top: 12px;
-  }
-  .visit-range { gap: 7px; }
-  .visit-date { background: #f2f6fd; border: 0; padding: 6px 1px; }
-  .activity-list article h2 { font-size: 18px; }
-
-  .app [data-screen="welcome"] { text-align: center; }
-  .welcome-visual {
-    margin-bottom: 23px;
-    border-radius: 18px;
-    overflow: hidden;
-    background: var(--pale);
-  }
-  .welcome-visual img { width: 100%; display: block; }
-  .app [data-screen="welcome"] button { width: 100%; margin-top: 22px; }
-
-  .app-nav {
-    position: sticky;
-    bottom: 0;
-    z-index: 3;
-    display: flex;
-    justify-content: space-around;
-    background: white;
-    border-top: 1px solid var(--line);
-    padding: 5px 6px max(5px, env(safe-area-inset-bottom));
-    gap: 2px;
-  }
-  .app-nav button {
-    flex: 1;
-    flex-direction: column;
-    gap: 2px;
-    background: transparent;
-    color: var(--muted);
-    min-height: 54px;
-    min-width: 0;
-    padding: 4px 1px;
-    font-size: .7em;
-  }
-  [data-large] .app-nav button { font-size: .7em; }
-
-  dialog {
-    max-height: 90dvh;
-    margin: auto auto 0;
-    border-radius: 23px 23px 0 0;
-    width: min(100%, 480px);
-    max-width: 480px;
-  }
-  dialog .close { min-width: 44px; min-height: 44px; }
-  dialog form button, .profile-book { width: 100%; margin-top: 12px; }
 }

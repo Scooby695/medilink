@@ -30,7 +30,35 @@ const priceFor = doctor => Math.round(doctor.hourly * duration / 60);
 const gbp = amount => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(amount / 100);
 
 const mobileQuery = window.matchMedia('(max-width: 767px)');
-const isMobile = () => mobileQuery.matches;
+const viewKey = 'medilink-view';
+const isMobile = () => mobileQuery.matches || document.documentElement.dataset.view === 'mobile';
+
+function setViewMode(mode) {
+  const nextMobile = mode === 'mobile' || mobileQuery.matches;
+  if (mode === 'mobile') {
+    try { sessionStorage.setItem(viewKey, 'mobile'); } catch {}
+  } else if (mode === 'desktop') {
+    try { sessionStorage.removeItem(viewKey); } catch {}
+  }
+  if (nextMobile) {
+    document.documentElement.dataset.view = 'mobile';
+  } else {
+    delete document.documentElement.dataset.view;
+  }
+  if (mode === 'mobile') {
+    let seen = false;
+    try { seen = Boolean(localStorage.getItem('xpertmed-welcome-seen')); } catch {}
+    location.hash = seen ? 'home' : 'welcome';
+  } else if (mode === 'desktop') {
+    const hash = location.hash.slice(1).split('/')[0];
+    if (['app', 'welcome', 'home', 'signup', 'signin', 'payment', 'confirmation'].includes(hash)) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    window.scrollTo(0, 0);
+  }
+  syncDoctorButtons();
+  showTab();
+}
 
 const appRoot = document.querySelector('.app');
 const visitRange = appRoot.querySelector('[data-visit-range]');
@@ -487,6 +515,7 @@ document.addEventListener('click', event => {
   if (button.hasAttribute('data-book')) book(button.dataset.book);
   if (button.hasAttribute('data-close')) dialog.close();
   if (button.dataset.tab) location.hash = button.dataset.tab;
+  if (button.dataset.viewToggle) setViewMode(button.dataset.viewToggle);
   if (button.dataset.auth) {
     if (isMobile()) location.hash = button.dataset.auth;
     else openAuthDialog(button.dataset.auth);
@@ -494,12 +523,27 @@ document.addEventListener('click', event => {
 });
 
 let shouldWelcome = false;
-try { shouldWelcome = isMobile() && !location.hash && !localStorage.getItem('xpertmed-welcome-seen'); } catch {}
+try { shouldWelcome = isMobile() && (!location.hash || location.hash === '#app') && !localStorage.getItem('xpertmed-welcome-seen'); } catch {}
 if (shouldWelcome) history.replaceState(null, '', '#welcome');
 
-window.addEventListener('hashchange', showTab);
+window.addEventListener('hashchange', () => {
+  const hash = location.hash.slice(1).split('/')[0];
+  if (['app', 'welcome', 'signup', 'signin', 'payment', 'confirmation'].includes(hash) && !isMobile()) {
+    try { sessionStorage.setItem(viewKey, 'mobile'); } catch {}
+    document.documentElement.dataset.view = 'mobile';
+    syncDoctorButtons();
+  }
+  showTab();
+});
 window.addEventListener('storage', () => location.reload());
 mobileQuery.addEventListener('change', () => {
+  let pref = '';
+  try { pref = sessionStorage.getItem(viewKey) || ''; } catch {}
+  if (mobileQuery.matches || pref === 'mobile') {
+    document.documentElement.dataset.view = 'mobile';
+  } else {
+    delete document.documentElement.dataset.view;
+  }
   syncDoctorButtons();
   showTab();
 });
