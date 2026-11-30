@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediLink | Find a clinician</title>
+<meta name="description" content="Explore medical specialties and schedule a video visit in MediLink.">
+<link rel="stylesheet" href="style.css?v=6">
+<script defer src="main.js?v=8"></script><script defer src="accessibility.js"></script>
+<link rel="icon" href="medilink-mark.svg" type="image/svg+xml">
+</head>
+<body class="site-body">
+<header class="header"><a class="brand" href="./"><img class="brand-mark" src="medilink-mark.svg" width="38" height="38" alt=""><span>MediLink<span class="brand-dot">.</span><small>VIRTUAL CLINIC</small></span></a><nav aria-label="Main navigation"><a href="doctors.html" aria-current="page">Doctors</a><a href="./#how">How it works</a><a href="app.html">Patient app ↗</a></nav><button data-book>Book a visit <span>↗</span></button></header><div class="access-tools" aria-label="Accessibility tools">
+<button type="button" class="secondary" data-read aria-pressed="false">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h2v8H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-2v8h2a2 2 0 0 0 2-2z"/></svg><span>Read aloud</span></button>
+<details class="display-settings"><summary>Display settings</summary><div>
+<label><input type="checkbox" data-pref="large"> Larger text</label>
+<label><input type="checkbox" data-pref="contrast"> High contrast</label>
+<label><input type="checkbox" data-pref="quiet"> Simplified view</label>
+<label><input type="checkbox" data-pref="motion"> Reduce motion</label>
+</div></details>
+<p role="status" data-read-status></p></div>
+<main class="wrap directory">
+<h1>Find a clinician.</h1><p>Explore illustrative profiles, ratings and prices for video consultations.</p>
+<label class="doctor-search">Search by name or specialty<input type="search" data-doctor-search placeholder="e.g. Aisha or cardiologist"></label>
+<div data-doctor-results role="status"></div><div class="doctor-grid" data-doctors></div>
+</main><footer class="footer"><a class="brand" href="./">MediLink.</a></footer></body></html>

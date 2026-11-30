@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>MediLink | Patient App</title>
+<link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="mobile.css?v=3"><script defer src="main.js?v=8"></script><script defer src="mobile.js?v=3"></script><script defer src="accessibility.js"></script>
+<link rel="icon" href="medilink-mark.svg" type="image/svg+xml">
+</head>
+<body class="app-body">
+<div class="app">
+<header class="app-header"><a class="brand" href="./"><img class="brand-mark" src="medilink-mark.svg" width="38" height="38" alt=""> MediLink<span class="brand-dot">.</span></a><div class="app-header-actions"><button type="button" class="secondary" data-read aria-pressed="false">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h2v8H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-2v8h2a2 2 0 0 0 2-2z"/></svg><span>Read aloud</span></button><button class="app-alert" data-tab="activity" aria-label="Activity"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg></button></div></header><p role="status" data-read-status></p><main class="app-main" id="app-main">
+<section data-screen="home">
+<h1>Find the right clinician</h1><p>Book a video consultation with a specialist.</p>
+<button class="app-search" data-tab="doctors">⌕ <span>Search by name or specialty</span><span aria-hidden="true">→</span></button>
+<div class="app-heading"><h2>Specialties</h2><button class="text-button" data-tab="care">See all</button></div>
+<div class="specialties" data-care data-gallery></div>
+<div class="app-heading"><h2>Upcoming visit</h2><button class="text-button" data-tab="visits">My visits</button></div>
+<div data-visits data-limit="1"></div>
+<div class="app-heading"><h2>Browse clinicians</h2><button class="text-button" data-tab="doctors">See all</button></div>
+<div class="doctor-grid" data-doctors data-limit="3"></div>
+</section>
+<section data-screen="care" hidden><h1>Specialties</h1><div class="specialty-search" data-search>
+<label>Search specialties<input type="search" placeholder="e.g. Skin or cardiologist"></label>
+<button class="secondary" type="button" data-voice aria-pressed="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg><span>Voice typing</span></button>
+<p class="voice-note">Use only specialty names. Your browser may process speech online.</p>
+<p data-search-status role="status"></p></div><div class="specialties" data-care data-gallery></div></section>
+<section data-screen="doctors" hidden><h1>Find a clinician</h1><p>Illustrative profiles, ratings and prices.</p><label class="doctor-search">Search by name or specialty<input type="search" data-doctor-search placeholder="Try a name or specialty"></label><div data-doctor-results role="status"></div><div class="doctor-grid" data-doctors></div></section>
+<section data-screen="visits" hidden><h1>My appointments</h1><div class="visit-range" data-visit-range aria-label="Upcoming dates"></div><div data-visits></div></section>
+<section data-screen="activity" hidden><h1>Activity</h1><p>Appointment updates saved on this device.</p><div class="activity-list" data-activity></div></section>
+<section data-screen="profile" hidden><h1>Settings</h1><div class="settings-panel" data-local-profile></div><div class="settings-panel"><h2>Accessibility</h2><div class="access-tools" aria-label="Accessibility tools">
+
+<details class="display-settings"><summary>Display settings</summary><div>
+<label><input type="checkbox" data-pref="large"> Larger text</label>
+<label><input type="checkbox" data-pref="contrast"> High contrast</label>
+<label><input type="checkbox" data-pref="quiet"> Simplified view</label>
+<label><input type="checkbox" data-pref="motion"> Reduce motion</label>
+</div></details>
+</div>
+</div><div class="settings-panel"><h2>MediLink</h2><a class="secondary" href="./">Visit website ↗</a></div></section>
+<section data-screen="signup" hidden><button class="text-button" data-tab="profile">← Settings</button><h1>Create a profile</h1><p>This profile stays in this browser. Use details you are comfortable storing on this device.</p><form class="account-form" data-signup><label>Name<input name="displayName" autocomplete="name" required maxlength="80"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label><button type="submit">Create local profile</button><p role="status"></p></form></section>
+<section data-screen="signin" hidden><button class="text-button" data-tab="profile">← Settings</button><h1>Sign in</h1><p>Enter the email for your local profile. This opens the profile in this browser.</p><form class="account-form" data-signin><label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label><button type="submit">Open local profile</button><p role="status"></p></form></section>
+<section data-screen="payment" hidden><button class="text-button" data-tab="visits">← My appointments</button><h1>Payment</h1><div class="settings-panel" data-app-payment></div></section>
+<section data-screen="confirmation" hidden><div class="confirmation-mark" aria-hidden="true">✓</div><h1>Appointment confirmation</h1><div class="settings-panel" data-app-confirmation></div><button class="app-full" data-tab="visits">View my appointments</button></section>
+<section data-screen="welcome" hidden><div class="welcome-visual"><img src="clinician.jpg" alt=""></div><h1>Welcome to MediLink</h1><p>Find a clinician, choose an appointment and manage visits from your phone.</p><button data-tab="home">Get started</button></section>
+</main>
+<nav class="app-nav" aria-label="Patient app navigation"><button type="button" data-tab="home" aria-current="page"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button><button type="button" data-tab="care"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>Specialties</button><button type="button" data-tab="doctors"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m12-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg>Doctors</button><button type="button" data-tab="visits"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v4m10-4v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM8 15h3"/></svg>Visits</button><button type="button" data-tab="profile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M8 5v4m8 1v4m-7 1v4"/></svg>Settings</button></nav>
+</div></body></html>

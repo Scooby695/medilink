@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediLink | Virtual Clinic</title>
+<meta name="description" content="Explore medical specialties and schedule a video visit in MediLink.">
+<link rel="stylesheet" href="style.css?v=7">
+<script defer src="main.js?v=8"></script><script defer src="accessibility.js"></script>
+<link rel="icon" href="medilink-mark.svg" type="image/svg+xml">
+</head>
+<body class="site-body">
+<header class="header"><a class="brand" href="./"><img class="brand-mark" src="medilink-mark.svg" width="38" height="38" alt=""><span>MediLink<span class="brand-dot">.</span><small>VIRTUAL CLINIC</small></span></a><nav aria-label="Main navigation"><a href="doctors.html">Doctors</a><a href="#how">How it works</a><a href="app.html">Patient app ↗</a></nav><button data-book>Book a visit <span>↗</span></button></header><div class="access-tools" aria-label="Accessibility tools">
+<button type="button" class="secondary" data-read aria-pressed="false">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h2v8H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-2v8h2a2 2 0 0 0 2-2z"/></svg><span>Read aloud</span></button>
+<details class="display-settings"><summary>Display settings</summary><div>
+<label><input type="checkbox" data-pref="large"> Larger text</label>
+<label><input type="checkbox" data-pref="contrast"> High contrast</label>
+<label><input type="checkbox" data-pref="quiet"> Simplified view</label>
+<label><input type="checkbox" data-pref="motion"> Reduce motion</label>
+</div></details>
+<p role="status" data-read-status></p></div>
+<main class="wrap">
+<section class="hero">
+<figure class="hero-photo"><img src="clinician.jpg" alt="Smiling doctor in a light-filled clinic"></figure>
+<div class="intro">
+<div class="eyebrow"><i></i> ONLINE DOCTOR VISITS</div>
+<h1>See a doctor<br><em>online.</em></h1>
+<p>Find a doctor by specialty and choose a time for a video consultation.</p>
+<div class="actions"><a class="primary" href="doctors.html">Find a doctor <span>↗</span></a></div>
+</div>
+</section>
+<section class="section" id="care" aria-labelledby="care-title">
+<div class="section-title"><h2 id="care-title">How can we help?</h2>
+<div class="gallery-controls"><button type="button" class="secondary" data-scroll="-1" aria-label="Previous specialties">←</button><button type="button" class="secondary" data-scroll="1" aria-label="Next specialties">→</button></div></div>
+<div class="specialty-search" data-search>
+<label>Search specialties<input type="search" placeholder="e.g. Skin or cardiologist"></label>
+<button class="secondary" type="button" data-voice aria-pressed="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg><span>Voice typing</span></button>
+<p class="voice-note">Use only specialty names. Your browser may process speech online.</p>
+<p data-search-status role="status"></p></div><div class="specialties" data-care data-gallery aria-label="Medical specialties"></div>
+</section>
+<section class="steps section" id="how">
+<h2>How video consultations work</h2>
+<ol class="step-grid">
+<li><h3>Choose a specialty</h3><p>Explore the types of clinicians you can see online.</p></li>
+<li><h3>Pick an appointment time</h3><p>Select an available time for your video consultation.</p></li>
+<li><h3>Pay for your appointment</h3><p>Choose a payment method and confirm your selection.</p></li>
+<li><h3>Open your appointment</h3><p>Find the appointment details in My visits in the patient app.</p></li>
+</ol>
+</section>
+<section class="banner"><div><h2>Manage visits on your phone.</h2><p>Use the patient app to view or cancel your appointments.</p></div><a class="secondary" href="app.html">Open patient app ↗</a></section>
+</main>
+<footer class="footer"><a class="brand" href="./"><img class="brand-mark" src="medilink-mark.svg" width="38" height="38" alt=""> MediLink.</a></footer>
+</body></html>
